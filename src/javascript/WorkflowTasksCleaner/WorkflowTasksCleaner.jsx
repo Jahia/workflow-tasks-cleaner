@@ -2,7 +2,7 @@ import React, {useCallback, useEffect, useState} from 'react';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button, Loader, Typography, Table} from '@jahia/moonstone';
-import styles from './WorkflowTasksCleaner.scss';
+import styles from './WorkflowTasksCleaner.module.scss';
 import {RUN_CLEAN, WORKFLOW_LIST} from './WorkflowTasksCleaner.gql';
 
 export const WorkflowTasksCleanerAdmin = () => {

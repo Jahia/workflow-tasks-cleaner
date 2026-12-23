@@ -112,10 +112,10 @@ workflow-cleaner:task -id 12345 --delete
 ## Technical Details
 
 - **Module type**: Jahia OSGi module (using OSGi Declarative Services)
-- **Minimum Jahia version**: 8.2.2.1
+- **Minimum Jahia version**: 8.2.2.1 (app-shell 4.1 or later)
 - **Parent POM**: Jahia 8.2.2.1
 - **API**: GraphQL with Apollo Client (admin UI) + JCR SQL2 queries (backend)
-- **Frontend**: React 18 with Moonstone Design System + Webpack 5 Module Federation
+- **Frontend**: React 18 with Moonstone Design System, built with Vite and `@jahia/vite-federation-plugin` (Module Federation), Yarn 4 through Corepack
 
 ## Building
 
