@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button, Input, Tooltip, Typography} from '@jahia/moonstone';
-import styles from './WorkflowTasksCleaner.scss';
+import styles from './WorkflowTasksCleaner.module.scss';
 import {GET_CONFIG, SAVE_CONFIG} from './WorkflowTasksCleaner.gql';
 
 const DEFAULT_CONFIG = {
