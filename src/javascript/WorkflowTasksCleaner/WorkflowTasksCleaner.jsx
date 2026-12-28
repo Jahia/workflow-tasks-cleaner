@@ -70,7 +70,7 @@ export const WorkflowTasksCleanerAdmin = () => {
                 <div className={styles.wtc_description}>
                     <Typography>{t('label.description')}</Typography>
                 </div>
-                <h3>{t('label.cleanTitle')}</h3>
+                <h2>{t('label.cleanTitle')}</h2>
                 <Typography>{t('label.cleanDescription')}</Typography>
                 <div className={styles.wtc_actions}>
                     <Button
@@ -83,7 +83,7 @@ export const WorkflowTasksCleanerAdmin = () => {
             </Paper>
 
             <Paper className={`${styles.wtc_card} ${styles.wtc_section}`}>
-                <h3 id="wtc-workflow-table-heading">{t('label.workflowListTitle')}</h3>
+                <h2 id="wtc-workflow-table-heading">{t('label.workflowListTitle')}</h2>
                 <Typography>{t('label.workflowListDescription')}</Typography>
                 <div className={styles.wtc_actions}>
                     <Button

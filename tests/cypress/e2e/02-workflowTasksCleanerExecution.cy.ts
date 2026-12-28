@@ -52,7 +52,7 @@ describe('Workflow Tasks Cleaner - Execution UI', () => {
     it('shows the workflow list section', () => {
         cy.login();
         cy.visit(adminPath);
-        cy.contains('h3', 'Workflow instances').should('be.visible');
+        cy.contains('h2', 'Workflow instances').should('be.visible');
     });
 
     it('shows the List workflows button', () => {
