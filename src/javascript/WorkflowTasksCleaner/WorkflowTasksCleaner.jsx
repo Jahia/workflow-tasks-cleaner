@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {useLazyQuery, useMutation} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, Loader, Typography, Table} from '@jahia/moonstone';
+import {Button, Header, LayoutContent, Loader, Paper, Table, Typography} from '@jahia/moonstone';
 import styles from './WorkflowTasksCleaner.module.scss';
 import {RUN_CLEAN, WORKFLOW_LIST} from './WorkflowTasksCleaner.gql';
 
@@ -46,21 +46,13 @@ export const WorkflowTasksCleanerAdmin = () => {
         (workflows !== null && workflows.length === 0) ? t('label.noWorkflows') : '';
 
     return (
-        <div className={styles.wtc_container}>
+        <LayoutContent hasPadding className={styles.wtc_layout} header={<Header title={t('label.title')}/>}>
             {/* Two fixed-role live regions — AT caches role at registration; dynamic mutation is ignored */}
             <div role="status" aria-live="polite" aria-atomic="true" className={styles.wtc_sr_only}>
                 {runStatus === 'success' ? t('label.cleanSuccess') : ''}
             </div>
             <div role="alert" aria-live="assertive" aria-atomic="true" className={styles.wtc_sr_only}>
                 {runStatus === 'error' ? t('label.error') : ''}
-            </div>
-
-            <div className={styles.wtc_header}>
-                <h2>{t('label.title')}</h2>
-            </div>
-
-            <div className={styles.wtc_description}>
-                <Typography>{t('label.description')}</Typography>
             </div>
 
             {runStatus === 'success' && (
@@ -74,26 +66,29 @@ export const WorkflowTasksCleanerAdmin = () => {
                 </div>
             )}
 
-            <div className={styles.wtc_section}>
+            <Paper className={`${styles.wtc_card} ${styles.wtc_section}`}>
+                <div className={styles.wtc_description}>
+                    <Typography>{t('label.description')}</Typography>
+                </div>
                 <h3>{t('label.cleanTitle')}</h3>
                 <Typography>{t('label.cleanDescription')}</Typography>
                 <div className={styles.wtc_actions}>
                     <Button
+                        size="big"
                         label={running ? t('label.running') : t('label.cleanButton')}
-                        variant="primary"
                         isDisabled={running}
                         onClick={handleRunClean}
                     />
                 </div>
-            </div>
+            </Paper>
 
-            <div className={styles.wtc_section}>
+            <Paper className={`${styles.wtc_card} ${styles.wtc_section}`}>
                 <h3 id="wtc-workflow-table-heading">{t('label.workflowListTitle')}</h3>
                 <Typography>{t('label.workflowListDescription')}</Typography>
                 <div className={styles.wtc_actions}>
                     <Button
+                        size="big"
                         label={t('label.workflowListButton')}
-                        variant="secondary"
                         isDisabled={loadingWorkflows}
                         onClick={handleListWorkflows}
                     />
@@ -138,8 +133,8 @@ export const WorkflowTasksCleanerAdmin = () => {
                         </Table>
                     </div>
                 )}
-            </div>
-        </div>
+            </Paper>
+        </LayoutContent>
     );
 };
 

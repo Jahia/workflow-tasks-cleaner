@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, Input, Tooltip, Typography} from '@jahia/moonstone';
+import {Button, Header, Input, LayoutContent, Paper, Tooltip, Typography} from '@jahia/moonstone';
 import styles from './WorkflowTasksCleaner.module.scss';
 import {GET_CONFIG, SAVE_CONFIG} from './WorkflowTasksCleaner.gql';
 
@@ -49,21 +49,29 @@ export const SchedulerConfig = () => {
     };
 
     return (
-        <div className={styles.wtc_container}>
+        <LayoutContent
+            hasPadding
+            className={styles.wtc_layout}
+            header={
+                <Header
+                    title={t('label.scheduler.configTitle')}
+                    mainActions={
+                        <Button
+                            size="big"
+                            label={t('label.scheduler.save')}
+                            isDisabled={loading || saving}
+                            onClick={handleSave}
+                        />
+                    }
+                />
+            }
+        >
             {/* Two fixed-role live regions — AT caches role at registration; dynamic mutation is ignored */}
             <div role="status" aria-live="polite" aria-atomic="true" className={styles.wtc_sr_only}>
                 {saveStatus === 'success' ? t('label.scheduler.saved') : ''}
             </div>
             <div role="alert" aria-live="assertive" aria-atomic="true" className={styles.wtc_sr_only}>
                 {saveStatus === 'error' ? t('label.error') : ''}
-            </div>
-
-            <div className={styles.wtc_header}>
-                <h2>{t('label.scheduler.configTitle')}</h2>
-            </div>
-
-            <div className={styles.wtc_description}>
-                <Typography>{t('label.scheduler.description')}</Typography>
             </div>
 
             {saveStatus === 'success' && (
@@ -77,7 +85,11 @@ export const SchedulerConfig = () => {
                 </div>
             )}
 
-            <div className={styles.wtc_form}>
+            <Paper className={styles.wtc_card}>
+                <div className={styles.wtc_description}>
+                    <Typography>{t('label.scheduler.description')}</Typography>
+                </div>
+
                 <div className={styles.wtc_fieldGroup}>
                     {/* Tooltip trigger moved outside <label> — interactive elements must not be children of <label> */}
                     <div className={styles.wtc_label}>
@@ -95,11 +107,12 @@ export const SchedulerConfig = () => {
                         </Tooltip>
                     </div>
                     <Input
+                        required
                         id="wtc-cron"
+                        size="big"
                         aria-describedby={`wtc-cron-desc${saveStatus === 'error' ? ' wtc-cron-err' : ''}`}
                         aria-invalid={saveStatus === 'error' ? 'true' : undefined}
                         aria-required="true"
-                        required
                         className={styles.wtc_inputWide}
                         value={loading ? '' : form.cronExpression}
                         isDisabled={loading}
@@ -113,21 +126,12 @@ export const SchedulerConfig = () => {
                         {saveStatus === 'error' ? t('label.error') : ''}
                     </span>
                 </div>
-            </div>
 
-            <div className={styles.wtc_restartHint}>
-                <Typography variant="caption">{t('label.scheduler.restartHint')}</Typography>
-            </div>
-
-            <div className={styles.wtc_actions}>
-                <Button
-                    label={t('label.scheduler.save')}
-                    variant="primary"
-                    isDisabled={loading || saving}
-                    onClick={handleSave}
-                />
-            </div>
-        </div>
+                <div className={styles.wtc_restartHint}>
+                    <Typography variant="caption">{t('label.scheduler.restartHint')}</Typography>
+                </div>
+            </Paper>
+        </LayoutContent>
     );
 };
 

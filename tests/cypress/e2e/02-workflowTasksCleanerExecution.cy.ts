@@ -28,7 +28,7 @@ describe('Workflow Tasks Cleaner - Execution UI', () => {
     it('shows the page title', () => {
         cy.login();
         cy.visit(adminPath);
-        cy.contains('h2', 'Workflow Tasks Cleaner').should('be.visible');
+        cy.contains('h1', 'Workflow Tasks Cleaner').should('be.visible');
     });
 
     it('shows the description block', () => {
