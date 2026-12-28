@@ -71,6 +71,10 @@
   padding: var(--spacing-medium, 16px) 0;
 }
 
+.wtc_empty {
+  margin-top: var(--moon-spacing-medium);
+}
+
 .wtc_table {
   margin-top: var(--spacing-medium, 16px);
   overflow-x: auto;

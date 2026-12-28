@@ -106,7 +106,9 @@ export const WorkflowTasksCleanerAdmin = () => {
                 )}
 
                 {workflows && workflows.length === 0 && (
-                    <Typography>{t('label.noWorkflows')}</Typography>
+                    <div className={styles.wtc_empty}>
+                        <Typography>{t('label.noWorkflows')}</Typography>
+                    </div>
                 )}
 
                 {workflows && workflows.length > 0 && (
