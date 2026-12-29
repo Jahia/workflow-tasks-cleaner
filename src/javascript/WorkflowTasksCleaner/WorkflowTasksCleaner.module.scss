@@ -10,34 +10,26 @@
   border: 0;
 }
 
-.wtc_container {
-  font-family: 'Nunito Sans', sans-serif;
-  color: var(--color-dark, #131c21);
-  max-width: 720px;
-  padding: var(--spacing-large, 24px);
+/* The wrapper of LayoutContent wraps its flex column, so the content takes the width of the page. */
+.wtc_layout {
+  flex-wrap: nowrap;
+  width: 100%;
 }
 
-.wtc_container *:focus-visible {
+/* The white card that holds the content of the page, on the grey background of the administration. */
+.wtc_card {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.wtc_layout *:focus-visible {
   outline: 2px solid var(--color-accent, #00a0e3);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
-.wtc_header h2 {
-  margin: 0;
-  padding: 0;
-  margin-left: 25px;
-  /* 1.5625rem = 25px; relative line-height scales with font size (WCAG 1.4.4/1.4.12) */
-  font-size: 1.5625rem;
-  line-height: 1.2;
-}
-
 .wtc_description {
-  margin-bottom: var(--spacing-large, 24px);
-  padding: var(--spacing-medium, 16px);
-  background: var(--color-light, #fdfdfd);
-  border-left: 3px solid var(--color-accent, #00a0e3);
-  border-radius: 0 var(--radius, 4px) var(--radius, 4px) 0;
+  margin-bottom: var(--moon-spacing-large);
 }
 
 .wtc_alert {
@@ -68,15 +60,7 @@
   flex-shrink: 0;
 }
 
-.wtc_section {
-  margin-bottom: var(--spacing-large, 24px);
-  padding: var(--spacing-medium, 16px);
-  background: var(--color-light, #fdfdfd);
-  border: 1px solid #767676; /* was #dadada — 1.47:1 fails SC 1.4.11; #767676 = 4.54:1 on white */
-  border-radius: var(--radius, 4px);
-}
-
-.wtc_section h3 {
+.wtc_section h2 {
   margin: 0 0 var(--spacing-small, 8px) 0;
   font-size: 1.125rem;
 }
@@ -85,6 +69,10 @@
   display: flex;
   align-items: center;
   padding: var(--spacing-medium, 16px) 0;
+}
+
+.wtc_empty {
+  margin-top: var(--moon-spacing-medium);
 }
 
 .wtc_table {
@@ -116,19 +104,14 @@
   margin-top: var(--spacing-medium, 16px);
 }
 
-.wtc_form {
-  margin-bottom: var(--spacing-large, 24px);
-}
-
 .wtc_fieldGroup {
   display: flex;
-  align-items: center;
-  gap: var(--spacing-medium, 16px);
-  margin-bottom: var(--spacing-medium, 16px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--moon-spacing-nano);
 }
 
 .wtc_label {
-  min-width: 200px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -158,10 +141,22 @@
 }
 
 .wtc_inputWide {
-  flex: 1;
+  width: min(420px, 100%);
+}
+
+/* The doubled class outranks the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */
+.wtc_inputWide.wtc_inputWide {
+  border-color: #767676;
+
+  /* Moonstone draws a pale focus outline (1.74:1 on white) with a rule of high specificity: the repeated pseudo-class outranks it. */
+  &:focus-within:focus-within {
+    outline: 2px solid #0077cc;
+    outline-offset: 2px;
+    border-color: #0077cc;
+  }
 }
 
 .wtc_restartHint {
-  margin-bottom: var(--spacing-medium, 16px);
+  margin-top: var(--moon-spacing-medium);
   color: #595959; /* 7.0:1 on white — SC 1.4.3 AA+AAA; hardcoded, not theme-dependent */
 }
